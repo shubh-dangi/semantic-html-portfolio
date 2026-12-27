@@ -7,9 +7,9 @@
 }
 
 body {
-  background-color: #f6f3eb;
-  color: #1c140d;
-  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f2ff;
+  color: #13152f;
+  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
 }
 
@@ -30,7 +30,7 @@ a:focus-visible {
 }
 
 p {
-  color: #594f45;
+  color: #494966;
   font-size: 18px;
 }
 
@@ -49,7 +49,7 @@ h2 {
 
 h2::before {
   content: "\2726";
-  color: #ed9200;
+  color: #633bea;
   margin-right: 10px;
 }
 
@@ -84,7 +84,7 @@ h3 {
   justify-content: space-between;
   gap: 16px;
   margin-top: 15px;
-  background-color: #1c140d;
+  background-color: #13152f;
   color: white;
   padding: 10px;
   border-radius: 50px;
@@ -100,12 +100,27 @@ h3 {
   white-space: nowrap;
 }
 
+.logo strong, .greeting {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1;
+}
+
+.logo strong {
+  font-size: 30px;
+}
+
+h1 .greeting {
+  color: #13152f;
+}
+
 .logo span {
   display: flex;
   border-radius: 40px;
   padding: 0;
-  background-color: #ffa600;
-  color: #1c140d;
+  background-color: #c0ff65;
+  color: #13152f;
   width: 44px;
   height: 44px;
   align-items: center;
@@ -137,19 +152,19 @@ h3 {
 }
 
 .nav-links a:hover {
-  color: #ffa600;
+  color: #c0ff65;
 }
 
 .nav-links .contact-btn {
   padding: 10px 20px;
   border-radius: 40px;
   background-color: white;
-  color: #1c140d;
+  color: #13152f;
 }
 
 .nav-links .contact-btn:hover {
-  color: #1c140d;
-  background-color: #ffa600;
+  color: #13152f;
+  background-color: #c0ff65;
 }
 
 @media (max-width: 900px) {
@@ -172,13 +187,55 @@ h3 {
   }
 }
 
+.menu-toggle {
+  display: none;
+}
+
 @media (max-width: 599px) {
-  .nav-links {
+  .navbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-radius: 30px;
+  }
+
+  .menu-toggle:not([hidden]) {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    place-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .menu-toggle span {
+    background: currentColor;
+    width: 20px;
+    height: 2px;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu-toggle:not([hidden])[aria-expanded="false"] + .nav-links {
+    display: none;
+  }
+
+  .nav-links {
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
     text-align: center;
     font-size: 14px;
-    border-top: 1px solid #51463b;
+    border-top: 1px solid #444567;
     padding-top: 6px;
   }
 
@@ -196,13 +253,13 @@ h3 {
 /* 2. Hero */
 
 .hero {
-  min-height: calc(100svh - 80px);
+  min-height: min(800px, calc(100svh - 94px));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
   text-align: center;
-  padding: 48px 0 28px;
+  padding: 36px 0 18px;
 }
 
 .award {
@@ -216,19 +273,19 @@ h3 {
 
 .award::before {
   content: "\2726";
-  color: #ed9200;
+  color: #633bea;
   margin-right: 10px;
 }
 
 h1 {
-  font-size: 6vw;
+  font-size: 7vw;
   line-height: 1.1;
   letter-spacing: -0.05em;
   margin: 12px 0;
 }
 
 h1 span {
-  color: #ffa600;
+  color: #633bea;
 }
 
 /* Social links, photo and tags */
@@ -237,7 +294,7 @@ h1 span {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin: 32px auto 20px;
+  margin: 12px auto 22px;
 }
 
 .social {
@@ -245,19 +302,19 @@ h1 span {
 }
 
 .social a {
+  color: #5430c7;
   display: inline-block;
   margin: 4px;
   font-size: 15px;
 }
 
-/* Space for the profile photo */
+/* Portrait */
 .portrait {
-  width: 46vw;
-  aspect-ratio: 10 / 9;
-  border-radius: 50% 50% 24px 24px;
+  width: min(40vw, 410px);
+  aspect-ratio: 1;
+  border-radius: 50%;
   overflow: hidden;
-  max-width: 460px;
-  background-color: #efe9dd;
+  background: #8055fa;
 }
 
 .portrait img {
@@ -265,26 +322,27 @@ h1 span {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  transform: scale(1.05);
 }
-
 .tags {
   flex: 1;
 }
 
 .tags span {
+  transform: rotate(5deg);
   display: inline-block;
   border-radius: 40px;
   padding: 4px 14px;
-  background-color: #1c140d;
+  background-color: #13152f;
   color: white;
   margin: 4px;
   font-size: 15px;
 }
 
 .tags .highlight {
-  color: #1c140d;
-  background-color: #ffa600;
+  transform: rotate(-5deg);
+  color: #13152f;
+  background-color: #c0ff65;
 }
 
 /* Project and contact buttons */
@@ -304,22 +362,22 @@ h1 span {
   border-radius: 40px;
   padding: 9px 20px;
   background-color: white;
-  color: #1c140d;
+  color: #13152f;
 }
 
 .actions .projects-btn {
-  color: #1c140d;
-  background-color: #ffa600;
+  color: #13152f;
+  background-color: #c0ff65;
 }
 
 .actions a:hover {
   color: white;
-  background-color: #1c140d;
+  background-color: #13152f;
 }
 
 @media (min-width: 1267px) {
   h1 {
-    font-size: 76px;
+    font-size: 88px;
   }
 }
 
@@ -336,7 +394,7 @@ h1 span {
 
   .portrait {
     width: 100%;
-    max-width: 420px;
+    max-width: 340px;
   }
 
   .social {
@@ -362,7 +420,7 @@ h1 span {
 
 @media (max-width: 599px) {
   h1 {
-    font-size: 38px;
+    font-size: clamp(30px, 9vw, 48px);
   }
 }
 
@@ -398,9 +456,9 @@ h1 span {
 .strip {
   display: flex;
   overflow: hidden;
-  background-color: #1c140d;
+  background-color: #13152f;
   color: white;
-  border-bottom: 4px solid #ffa600;
+  border-bottom: 4px solid #c0ff65;
   transform: rotate(-2deg);
   width: 102%;
   margin-left: -1%;
@@ -421,7 +479,7 @@ h1 span {
 }
 
 .strip span {
-  color: #ffa600;
+  color: #c0ff65;
 }
 
 @media (max-width: 599px) {
@@ -455,7 +513,7 @@ h1 span {
 /* 5. Skills */
 
 #skills {
-  border-top: 1px solid #d8d1c3;
+  border-top: 1px solid #d7d2f1;
 }
 
 #skills ul {
@@ -501,20 +559,37 @@ h1 span {
 
 /* Project cards */
 article {
+  display: flex;
+  flex-direction: column;
   color: white;
   padding: 28px;
   border-radius: 20px;
-  background-color: #1c140d;
+  background-color: #13152f;
 }
 
 article p {
-  color: #ebe5db;
+  color: #e5e4ff;
   margin: 12px 0;
   font-size: 16px;
 }
 
-article a {
-  color: #ffa600;
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: auto;
+}
+
+.project-links a {
+  padding: 10px 0;
+  color: #c0ff65;
+}
+
+.project-links a:first-child {
+  background: #c0ff65;
+  color: #13152f;
+  padding: 10px 16px;
+  border-radius: 24px;
 }
 
 @media (max-width: 900px) {
@@ -536,13 +611,13 @@ article a {
 /* 7. Education */
 
 #education {
-  border-top: 1px solid #d8d1c3;
+  border-top: 1px solid #d7d2f1;
 }
 
 /* 8. Contact */
 
 #contact {
-  border-top: 1px solid #d8d1c3;
+  border-top: 1px solid #d7d2f1;
 }
 
 /* Contact form */
@@ -555,7 +630,7 @@ input {
   padding: 12px;
   margin: 6px 0 16px;
   font: inherit;
-  border: 1px solid #a79d8e;
+  border: 1px solid #9993b7;
   border-radius: 10px;
 }
 
@@ -564,7 +639,7 @@ textarea {
   padding: 12px;
   margin: 6px 0 16px;
   font: inherit;
-  border: 1px solid #a79d8e;
+  border: 1px solid #9993b7;
   border-radius: 10px;
 }
 
@@ -572,8 +647,8 @@ button {
   display: inline-block;
   border-radius: 40px;
   padding: 9px 20px;
-  background-color: #ffa600;
-  color: #1c140d;
+  background-color: #c0ff65;
+  color: #13152f;
   font: inherit;
   font-weight: bold;
   cursor: pointer;
@@ -582,7 +657,7 @@ button {
 
 button:hover {
   color: white;
-  background-color: #1c140d;
+  background-color: #13152f;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -599,8 +674,8 @@ button:hover {
 
 footer {
   color: white;
-  border-top: 4px solid #ffa600;
-  background-color: #1c140d;
+  border-top: 4px solid #c0ff65;
+  background-color: #13152f;
 }
 
 .footer-content {
@@ -615,7 +690,7 @@ footer {
 }
 
 .footer-content p {
-  color: #ebe5db;
+  color: #e5e4ff;
   font-size: 15px;
 }
 
@@ -628,7 +703,7 @@ footer {
 }
 
 .footer-links a:hover {
-  color: #ffa600;
+  color: #c0ff65;
 }
 
 .footer-content a {
@@ -637,10 +712,10 @@ footer {
 }
 
 .footer-content .back-top {
-  color: #1c140d;
+  color: #13152f;
   border-radius: 40px;
   padding: 10px 18px;
-  background-color: #ffa600;
+  background-color: #c0ff65;
 }
 
 @media (max-width: 599px) {
@@ -674,7 +749,4 @@ a:focus-visible {
     padding: 10px 8px;
   }
 
-  .nav-links {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }

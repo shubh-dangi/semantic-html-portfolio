@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shubham Dangi | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -13,9 +16,13 @@
     <!-- 1. Navbar -->
     <header>
         <nav class="navbar" aria-label="Main">
-            <a href="#home" class="logo"><span>SD</span> Shubham.</a>
+            <a href="#home" class="logo"><span>SD</span> <strong>Shubham.</strong></a>
 
-            <ul class="nav-links">
+            <button type="button" class="menu-toggle" aria-label="Navigation menu"
+                aria-expanded="false" aria-controls="nav-links" hidden>
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -31,7 +38,7 @@
         <section class="hero">
             <div>
                 <p class="award">2x Odoo Hackathon Finalist</p>
-                <h1>I'm <span>Shubham Dangi</span></h1>
+                <h1><span class="greeting">I'm</span> <span>Shubham Dangi</span></h1>
                 <p>Frontend Developer based in Ahmedabad, India</p>
             </div>
 
@@ -42,7 +49,9 @@
                     <a href="https://www.linkedin.com/in/sdx30">LinkedIn</a>
                 </div>
 
-                <div class="portrait"></div>
+                <div class="portrait">
+                    <img src="shubham.png" alt="Illustrated portrait of Shubham Dangi" width="1254" height="1254">
+                </div>
 
                 <div class="tags">
                     <span>React</span>
@@ -96,28 +105,40 @@
                 <h3>FlowSync AI</h3>
                 <p>I built a productivity app that plans daily tasks, flags deadlines at risk
                     and lets users add tasks by voice.</p>
-                <a href="https://github.com/shubh-dangi/FlowSyncAi" aria-label="View code for FlowSync AI on GitHub">View code &nearr;</a>
+                <div class="project-links">
+                    <a href="https://flowsyncai30.vercel.app/" aria-label="Live demo of FlowSync AI">Live demo &nearr;</a>
+                    <a href="https://github.com/shubh-dangi/FlowSyncAi" aria-label="View code for FlowSync AI on GitHub">View code &nearr;</a>
+                </div>
             </article>
 
             <article>
                 <h3>SpendX</h3>
                 <p>For this team project, I worked on the AI coach card, dark mode and accessible
                     dropdowns for a personal finance app.</p>
-                <a href="https://github.com/void-dev01/SpendX" aria-label="View code for SpendX on GitHub">View code &nearr;</a>
+                <div class="project-links">
+                    <a href="https://spend-x-seven.vercel.app/" aria-label="Live demo of SpendX">Live demo &nearr;</a>
+                    <a href="https://github.com/void-dev01/SpendX" aria-label="View code for SpendX on GitHub">View code &nearr;</a>
+                </div>
             </article>
 
             <article>
                 <h3>Brightloop</h3>
                 <p>I designed the branding and built dashboard views for tracking recurring
                     revenue on our team's subscription billing platform.</p>
-                <a href="https://github.com/shubh-dangi/brightloop" aria-label="View code for Brightloop on GitHub">View code &nearr;</a>
+                <div class="project-links">
+                    <a href="https://brightloop-chi.vercel.app/" aria-label="Live demo of Brightloop">Live demo &nearr;</a>
+                    <a href="https://github.com/shubh-dangi/brightloop" aria-label="View code for Brightloop on GitHub">View code &nearr;</a>
+                </div>
             </article>
 
             <article>
                 <h3>Assetrix</h3>
                 <p>I built screens for assigning equipment and approving transfers. I also fixed
                     contrast and layout issues across the app.</p>
-                <a href="https://github.com/shubh-dangi/assetrix" aria-label="View code for Assetrix on GitHub">View code &nearr;</a>
+                <div class="project-links">
+                    <a href="https://assetrix-nu.vercel.app/" aria-label="Live demo of Assetrix">Live demo &nearr;</a>
+                    <a href="https://github.com/shubh-dangi/assetrix" aria-label="View code for Assetrix on GitHub">View code &nearr;</a>
+                </div>
             </article>
         </section>
 
@@ -164,6 +185,33 @@
             <a class="back-top" href="#home">Back to Top &uarr;</a>
         </div>
     </footer>
+    <script>
+        const menu = document.querySelector('.menu-toggle');
+        const navbar = document.querySelector('.navbar');
+        menu.hidden = false;
+
+        function closeMenu() {
+            menu.setAttribute('aria-expanded', 'false');
+        }
+
+        menu.addEventListener('click', () => {
+            const open = menu.getAttribute('aria-expanded') === 'true';
+            menu.setAttribute('aria-expanded', String(!open));
+        });
+
+        document.addEventListener('click', event => {
+            if (!menu.contains(event.target)) closeMenu();
+        });
+
+        navbar.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+                closeMenu();
+                menu.focus();
+            }
+        });
+
+        window.matchMedia('(max-width: 599px)').addEventListener('change', closeMenu);
+    </script>
 </body>
 
 </html>
