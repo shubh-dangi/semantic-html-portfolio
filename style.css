@@ -1,0 +1,271 @@
+.navbar, .hero {
+  color: #1c140d;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.navbar, .navbar *, .hero, .hero * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar a, .hero a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navbar a:hover, .hero a:hover,
+.navbar a:focus-visible, .hero a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero p {
+  color: #594f45;
+}
+
+.hero :where(p:not(.award)) {
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navbar a, .hero a {
+    transition: 0.25s;
+  }
+}
+
+/* 1. Navbar */
+
+.navbar {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 15px;
+  background-color: #1c140d;
+  color: white;
+  padding: 10px;
+  border-radius: 50px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.logo span {
+  display: flex;
+  border-radius: 40px;
+  padding: 0;
+  background-color: #ffa600;
+  color: #1c140d;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Navigation links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex: 1;
+  list-style: none;
+  font-size: 15px;
+}
+
+.nav-links li:first-child {
+  margin-left: auto;
+}
+
+.nav-links li:last-child {
+  margin-left: auto;
+}
+
+.nav-links a {
+  display: block;
+  padding: 10px 0;
+}
+
+.nav-links a:hover {
+  color: #ffa600;
+}
+
+.nav-links .contact-btn {
+  padding: 10px 20px;
+  border-radius: 40px;
+  background-color: white;
+  color: #1c140d;
+}
+
+.nav-links .contact-btn:hover {
+  color: #1c140d;
+  background-color: #ffa600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* 2. Hero */
+
+.hero {
+  width: 90%;
+  max-width: 1050px;
+  margin: auto;
+  min-height: calc(100svh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  text-align: center;
+  padding: 48px 0 28px;
+}
+
+.award {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: white;
+}
+
+.award::before {
+  content: "\2726";
+  color: #ed9200;
+  margin-right: 10px;
+}
+
+.hero h1 {
+  font-size: 76px;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+
+.hero h1 span {
+  color: #ffa600;
+}
+
+/* Social links, photo and tags */
+.intro {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 32px auto 20px;
+}
+
+.social {
+  flex: 1;
+}
+
+.social a {
+  display: inline-block;
+  margin: 4px;
+  font-size: 15px;
+}
+
+/* Space for the profile photo */
+.portrait {
+  width: 460px;
+  aspect-ratio: 10 / 9;
+  border-radius: 50% 50% 24px 24px;
+  overflow: hidden;
+
+  background-color: #efe9dd;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.tags {
+  flex: 1;
+}
+
+.tags span {
+  display: inline-block;
+  border-radius: 40px;
+  padding: 4px 14px;
+  background-color: #1c140d;
+  color: white;
+  margin: 4px;
+  font-size: 15px;
+}
+
+.tags .highlight {
+  color: #1c140d;
+  background-color: #ffa600;
+}
+
+/* Project and contact buttons */
+.actions {
+  display: inline-flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid;
+  border-radius: 40px;
+  background-color: white;
+}
+
+.actions a {
+  display: inline-block;
+  border-radius: 40px;
+  padding: 9px 20px;
+  background-color: white;
+  color: #1c140d;
+}
+
+.actions .projects-btn {
+  color: #1c140d;
+  background-color: #ffa600;
+}
+
+.actions a:hover {
+  color: white;
+  background-color: #1c140d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    animation: fade-in 0.65s ease-out;
+  }
+
+  .actions a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
