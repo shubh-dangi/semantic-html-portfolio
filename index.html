@@ -5,40 +5,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shubham Dangi | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body id="home">
+    <!-- 1. Navbar -->
     <header>
         <nav class="navbar" aria-label="Main">
-            <a href="" class="logo"><span>SD</span> Shubham.</a>
+            <a href="#home" class="logo"><span>SD</span> Shubham.</a>
 
             <ul class="nav-links">
-                <li><a href="" aria-current="page">Home</a></li>
-                <li><a href="">About</a></li>
-                <li><a href="">Skills</a></li>
-                <li><a href="">Projects</a></li>
-                <li><a href="">Education</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact" class="contact-btn">Contact</a></li>
             </ul>
-
-            <a href="" class="contact-btn">Contact</a>
         </nav>
     </header>
 
     <main>
+        <!-- 2. Hero -->
         <section class="hero">
-            <p>Two-time Odoo Hackathon Finalist</p>
-            <h1>I'm <span>Shubham Dangi</span></h1>
-            <p>Frontend Developer based in Ahmedabad, India</p>
-            <a href="">View Projects</a>
-            <a href="">Contact Me</a>
+            <div>
+                <p class="award">2x Odoo Hackathon Finalist</p>
+                <h1>I'm <span>Shubham Dangi</span></h1>
+                <p>Frontend Developer based in Ahmedabad, India</p>
+            </div>
+
+            <div class="intro">
+                <div class="social">
+                    <p>Find me on</p>
+                    <a href="https://github.com/shubh-dangi">GitHub</a>
+                    <a href="https://www.linkedin.com/in/sdx30">LinkedIn</a>
+                </div>
+
+                <div class="portrait"></div>
+
+                <div class="tags">
+                    <span>React</span>
+                    <span class="highlight">Next.js</span>
+                    <span class="highlight">UI Design</span>
+                    <span>Tailwind CSS</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="#projects" class="projects-btn">View Projects &rarr;</a>
+                <a href="#contact">Contact Me</a>
+            </div>
         </section>
 
+        <!-- 3. Skills strip -->
+        <div class="strip-area" aria-hidden="true">
+            <div class="strip">
+                <div class="strip-text">
+                    HTML <span>&#10038;</span> CSS <span>&#10038;</span> JavaScript <span>&#10038;</span> React <span>&#10038;</span>
+                </div>
+                <div class="strip-text">
+                    HTML <span>&#10038;</span> CSS <span>&#10038;</span> JavaScript <span>&#10038;</span> React <span>&#10038;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. About -->
         <section id="about">
             <h2>About Me</h2>
             <p>I'm a Computer Applications student at L J College in Ahmedabad. I enjoy building
                 responsive websites and making them easier to use on phones and desktops.</p>
         </section>
 
+        <!-- 5. Skills -->
         <section id="skills">
             <h2>Skills</h2>
             <ul>
@@ -49,6 +87,7 @@
             </ul>
         </section>
 
+        <!-- 6. Projects -->
         <section id="projects">
             <h2>Projects</h2>
 
@@ -56,38 +95,40 @@
                 <h3>FlowSync AI</h3>
                 <p>I built a productivity app that plans daily tasks, flags deadlines at risk
                     and lets users add tasks by voice.</p>
-                <a href="">View</a>
+                <a href="https://github.com/shubh-dangi/FlowSyncAi">View code &nearr;</a>
             </article>
 
             <article>
                 <h3>SpendX</h3>
                 <p>For this team project, I worked on the AI coach card, dark mode and accessible
                     dropdowns for a personal finance app.</p>
-                <a href="">View</a>
+                <a href="https://github.com/void-dev01/SpendX">View code &nearr;</a>
             </article>
 
             <article>
                 <h3>Brightloop</h3>
                 <p>I designed the branding and built dashboard views for tracking recurring
                     revenue on our team's subscription billing platform.</p>
-                <a href="">View</a>
+                <a href="https://github.com/shubh-dangi/brightloop">View code &nearr;</a>
             </article>
 
             <article>
                 <h3>Assetrix</h3>
                 <p>I built screens for assigning equipment and approving transfers. I also fixed
                     contrast and layout issues across the app.</p>
-                <a href="">View</a>
+                <a href="https://github.com/shubh-dangi/assetrix">View code &nearr;</a>
             </article>
         </section>
 
+        <!-- 7. Education -->
         <section id="education">
             <h2>Education</h2>
             <h3>B.Sc. in Computer Applications</h3>
             <p>L J College of Computer Applications, Gujarat University</p>
-            <p>2024 &ndash; 2027 (Expected)</p>
+            <p>2024 &ndash; 2028 (Expected)</p>
         </section>
 
+        <!-- 8. Contact -->
         <section id="contact">
             <h2>Contact Me</h2>
             <form method="post">
@@ -111,11 +152,16 @@
         </section>
     </main>
 
+    <!-- 9. Footer -->
     <footer>
-        <p>&copy; 2026 Shubham Dangi</p>
-        <a href="">GitHub</a>
-        <a href="">LinkedIn</a>
-        <a href="">Back to Top</a>
+        <div class="footer-content">
+            <p>&copy; 2026 Shubham Dangi</p>
+            <div class="footer-links">
+                <a href="https://github.com/shubh-dangi">GitHub</a>
+                <a href="https://www.linkedin.com/in/sdx30">LinkedIn</a>
+            </div>
+            <a class="back-top" href="#home">Back to Top &uarr;</a>
+        </div>
     </footer>
 </body>
 
