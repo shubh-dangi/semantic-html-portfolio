@@ -57,6 +57,12 @@ h3 {
   font-size: 23px;
 }
 
+@media (max-width: 900px) {
+  section {
+    padding: 36px 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -146,6 +152,41 @@ h3 {
   background-color: #ffa600;
 }
 
+@media (max-width: 900px) {
+  .navbar {
+    margin-top: 16px;
+    flex-direction: column;
+    border-radius: 24px;
+    gap: 8px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-evenly;
+    gap: 4px;
+  }
+
+  .nav-links li:first-child,
+  .nav-links li:last-child {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .nav-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    text-align: center;
+    font-size: 14px;
+    border-top: 1px solid #51463b;
+    padding-top: 6px;
+  }
+
+  .nav-links .contact-btn {
+    padding: 10px 6px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .contact-btn:hover {
     transform: translateY(-2px);
@@ -155,9 +196,6 @@ h3 {
 /* 2. Hero */
 
 .hero {
-  width: 90%;
-  max-width: 1050px;
-  margin: auto;
   min-height: calc(100svh - 80px);
   display: flex;
   flex-direction: column;
@@ -182,14 +220,14 @@ h3 {
   margin-right: 10px;
 }
 
-.hero h1 {
-  font-size: 76px;
+h1 {
+  font-size: 6vw;
   line-height: 1.1;
   letter-spacing: -0.05em;
   margin: 12px 0;
 }
 
-.hero h1 span {
+h1 span {
   color: #ffa600;
 }
 
@@ -214,11 +252,11 @@ h3 {
 
 /* Space for the profile photo */
 .portrait {
-  width: 460px;
+  width: 46vw;
   aspect-ratio: 10 / 9;
   border-radius: 50% 50% 24px 24px;
   overflow: hidden;
-
+  max-width: 460px;
   background-color: #efe9dd;
 }
 
@@ -279,6 +317,55 @@ h3 {
   background-color: #1c140d;
 }
 
+@media (min-width: 1267px) {
+  h1 {
+    font-size: 76px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding-top: 32px;
+    gap: 20px;
+  }
+
+  .intro {
+    display: contents;
+  }
+
+  .portrait {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .social {
+    flex: none;
+    order: 1;
+  }
+
+  .tags {
+    flex: none;
+    order: 1;
+  }
+
+  .social p {
+    display: inline;
+    font-size: 15px;
+  }
+
+  .actions a {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 599px) {
+  h1 {
+    font-size: 38px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero {
     animation: fade-in 0.65s ease-out;
@@ -337,6 +424,12 @@ h3 {
   color: #ffa600;
 }
 
+@media (max-width: 599px) {
+  .strip-text {
+    font-size: 18px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .strip-text {
     animation: move-right 18s linear infinite;
@@ -356,9 +449,6 @@ h3 {
 /* 4. About */
 
 #about p {
-  margin: 0;
-  color: #594f45;
-  font-size: 18px;
   max-width: 720px;
 }
 
@@ -369,13 +459,13 @@ h3 {
 }
 
 #skills ul {
-  margin: 0;
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
   list-style: none;
 }
 
 #skills li {
-  margin-bottom: 10px;
   padding: 16px 24px;
   border-radius: 14px;
   background-color: white;
@@ -388,6 +478,12 @@ h3 {
 
   #skills li:hover {
     transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 599px) {
+  #skills ul {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -419,6 +515,12 @@ article p {
 
 article a {
   color: #ffa600;
+}
+
+@media (max-width: 900px) {
+  #projects {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -539,4 +641,40 @@ footer {
   border-radius: 40px;
   padding: 10px 18px;
   background-color: #ffa600;
+}
+
+@media (max-width: 599px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 10px 16px;
+  background: white;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .actions a {
+    padding: 10px 8px;
+  }
+
+  .nav-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
