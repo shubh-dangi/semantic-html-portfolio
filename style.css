@@ -187,60 +187,27 @@ h1 .greeting {
   }
 }
 
-.menu-toggle {
-  display: none;
-}
-
 @media (max-width: 599px) {
-  .navbar {
-    flex-direction: row;
-    flex-wrap: wrap;
-    border-radius: 30px;
-  }
-
-  .menu-toggle:not([hidden]) {
-    display: grid;
-    place-content: center;
-    gap: 5px;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-  }
-
-  .menu-toggle span {
-    background: currentColor;
-    width: 20px;
-    height: 2px;
-  }
-
-  .menu-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .menu-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  .menu-toggle:not([hidden])[aria-expanded="false"] + .nav-links {
-    display: none;
-  }
-
   .nav-links {
-    flex: 0 0 100%;
-    flex-direction: column;
-    align-items: stretch;
+    flex-wrap: wrap;
+    justify-content: center;
     text-align: center;
     font-size: 14px;
     border-top: 1px solid #444567;
     padding-top: 6px;
   }
 
+  .nav-links li {
+    flex: 1 1 calc((100% - 8px) / 3);
+    min-width: 0;
+  }
+
+  .nav-links a {
+    padding: 10px 4px;
+  }
+
   .nav-links .contact-btn {
-    padding: 10px 6px;
+    padding: 10px 4px;
   }
 }
 

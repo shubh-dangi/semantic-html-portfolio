@@ -1,12 +1,14 @@
 # Semantic HTML Portfolio
 
-I'm Shubham Dangi. I built this single-page portfolio for my Full Stack Web Development Internship at CodeSprint Labs. It uses semantic HTML, CSS Flexbox and Grid, and a small JavaScript menu for phones.
+I'm Shubham Dangi. I built this single-page portfolio for my Full Stack Web Development Internship at CodeSprint Labs. It uses semantic HTML and CSS Flexbox and Grid. JavaScript interactions are planned for Day 4.
 
 ## Local preview
 
 Open [index.html](index.html) in a browser. No installation or local server is required.
 
 ## Screenshots
+
+These are the original Day 3 submission screenshots. After reviewer feedback, the mobile navigation now uses two always-visible rows instead of a JavaScript toggle, and the portrait uses a smaller WebP file.
 
 ### Desktop
 
@@ -21,7 +23,7 @@ Open [index.html](index.html) in a browser. No installation or local server is r
 
 ### Mobile
 
-<img src="screenshots/mobile.png" width="45%" alt="Mobile home screen with the menu closed"> <img src="screenshots/mobile-menu.png" width="45%" alt="Mobile navigation with all six links visible">
+<img src="screenshots/mobile.png" width="45%" alt="Original mobile home screen with the menu closed"> <img src="screenshots/mobile-menu.png" width="45%" alt="Original mobile navigation with all six links visible">
 
 <details>
 <summary>Full mobile page from navigation to footer</summary>
@@ -67,7 +69,8 @@ Open [index.html](index.html) in a browser. No installation or local server is r
 20. Adjusted the layout for phones and tablets.
 21. Used Flexbox for navigation and Grid for Skills and Projects.
 22. Added a portrait with alt text and used Space Grotesk and Caveat from Google Fonts.
-23. Added a collapsible navigation menu below 600 pixels.
+23. Kept the navigation links visible and wrapped into two rows below 600 pixels using CSS Flexbox.
 24. Added live demos for [FlowSync AI](https://flowsyncai30.vercel.app/), [SpendX](https://spend-x-seven.vercel.app/), [Brightloop](https://brightloop-chi.vercel.app/) and [Assetrix](https://assetrix-nu.vercel.app/).
+25. Compressed my portrait from 1.2 MB to 184 KB using WebP, keeping the original 1254 × 1254 resolution and alt text.
 
 The contact form cannot send messages yet.

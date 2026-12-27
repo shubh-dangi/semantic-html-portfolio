@@ -18,10 +18,6 @@
         <nav class="navbar" aria-label="Main">
             <a href="#home" class="logo"><span>SD</span> <strong>Shubham.</strong></a>
 
-            <button type="button" class="menu-toggle" aria-label="Navigation menu"
-                aria-expanded="false" aria-controls="nav-links" hidden>
-                <span></span><span></span><span></span>
-            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -50,7 +46,7 @@
                 </div>
 
                 <div class="portrait">
-                    <img src="shubham.png" alt="Illustrated portrait of Shubham Dangi" width="1254" height="1254">
+                    <img src="shubham.webp" alt="Illustrated portrait of Shubham Dangi" width="1254" height="1254">
                 </div>
 
                 <div class="tags">
@@ -185,33 +181,6 @@
             <a class="back-top" href="#home">Back to Top &uarr;</a>
         </div>
     </footer>
-    <script>
-        const menu = document.querySelector('.menu-toggle');
-        const navbar = document.querySelector('.navbar');
-        menu.hidden = false;
-
-        function closeMenu() {
-            menu.setAttribute('aria-expanded', 'false');
-        }
-
-        menu.addEventListener('click', () => {
-            const open = menu.getAttribute('aria-expanded') === 'true';
-            menu.setAttribute('aria-expanded', String(!open));
-        });
-
-        document.addEventListener('click', event => {
-            if (!menu.contains(event.target)) closeMenu();
-        });
-
-        navbar.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-                closeMenu();
-                menu.focus();
-            }
-        });
-
-        window.matchMedia('(max-width: 599px)').addEventListener('change', closeMenu);
-    </script>
 </body>
 
 </html>
