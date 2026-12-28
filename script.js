@@ -50,3 +50,59 @@ themeButton.addEventListener("click", function () {
         // Theme abhi bhi change hoga.
     }
 });
+
+// Contact form
+const form = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const messageInput = document.querySelector("#message");
+const formStatus = document.querySelector("#form-status");
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Browser popup ki jagah field error dikhao.
+form.noValidate = true;
+
+function validateField(input) {
+    const value = input.value.trim();
+    let message = "";
+
+    if (value === "") {
+        const fieldName = input.labels[0].textContent.toLowerCase();
+        message = `Please enter your ${fieldName}.`;
+    } else if (input === emailInput &&
+        (input.validity.typeMismatch || !emailPattern.test(value))) {
+        message = "Enter a valid email address, like name@example.com.";
+    } else if (input === messageInput && value.length < input.minLength) {
+        message = `Enter at least ${input.minLength} characters (${value.length} entered).`;
+    }
+
+    const error = document.querySelector(`#${input.id}-error`);
+    if (error.textContent !== message) {
+        error.textContent = message;
+    }
+    error.hidden = message === "";
+    input.setAttribute("aria-invalid", String(message !== ""));
+}
+
+form.addEventListener("input", function (event) {
+    if (event.target.getAttribute("aria-invalid") === "true") {
+        validateField(event.target);
+    }
+    formStatus.textContent = "";
+});
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    formStatus.textContent = "";
+
+    validateField(nameInput);
+    validateField(emailInput);
+    validateField(messageInput);
+
+    const firstInvalidField = form.querySelector('[aria-invalid="true"]');
+    if (firstInvalidField) {
+        firstInvalidField.focus();
+    } else {
+        formStatus.textContent = "Your details passed validation. This demo does not send messages.";
+    }
+});
