@@ -20,12 +20,12 @@ The screenshots show the Day 4 portfolio. The portrait uses the compressed WebP 
 
 The 1440px view shows the navbar, profile and project links in light mode.
 
-![Desktop navigation and profile at 1440 pixels](screenshots/desktop.png)
+![Desktop navigation and profile at 1440 pixels](screenshots/desktop.webp)
 
 <details>
 <summary>Full desktop page from navigation to footer</summary>
 
-![Desktop portfolio with all six sections and the footer](screenshots/desktop-full.png)
+![Desktop portfolio with all six sections and the footer](screenshots/desktop-full.webp)
 
 </details>
 
@@ -33,12 +33,12 @@ The 1440px view shows the navbar, profile and project links in light mode.
 
 At 390px, the button opens and closes the navigation. The full page shows the single-column layout.
 
-<img src="screenshots/mobile.png" width="45%" alt="Mobile home screen with the menu closed"> <img src="screenshots/mobile-menu.png" width="45%" alt="Mobile navigation with all six links visible">
+<img src="screenshots/mobile.webp" width="45%" alt="Mobile home screen with the menu closed"> <img src="screenshots/mobile-menu.webp" width="45%" alt="Mobile navigation with all six links visible">
 
 <details>
 <summary>Full mobile page from navigation to footer</summary>
 
-<img src="screenshots/mobile-full.png" width="390" alt="Full mobile portfolio with single-column skills and projects">
+<img src="screenshots/mobile-full.webp" width="390" alt="Full mobile portfolio with single-column skills and projects">
 
 </details>
 
@@ -46,23 +46,23 @@ At 390px, the button opens and closes the navigation. The full page shows the si
 
 The dark theme uses a charcoal background and bronze accents. The sun icon switches back to light mode.
 
-![Dark mode on desktop](screenshots/desktop-dark.png)
+![Dark mode on desktop](screenshots/desktop-dark.webp)
 
-<img src="screenshots/mobile-dark.png" width="390" alt="Dark mode on mobile with the sun icon at the top right">
+<img src="screenshots/mobile-dark.webp" width="390" alt="Dark mode on mobile with the sun icon at the top right">
 
 ### Form validation
 
 The first screenshot shows the inline errors for empty fields. The second shows the confirmation after valid details are entered.
 
-![Contact form with an error under each empty field](screenshots/form-errors.png)
+![Contact form with an error under each empty field](screenshots/form-errors.webp)
 
-![Contact form confirmation below the Send Message button](screenshots/form-success.png)
+![Contact form confirmation below the Send Message button](screenshots/form-success.webp)
 
 ### Commit history
 
 [View the latest history on GitHub](https://github.com/shubh-dangi/semantic-html-portfolio/commits/main/).
 
-![GitHub commit history showing the Day 4 JavaScript and demo updates](screenshots/commit-history.png)
+![Original GitHub screenshot of the Day 4 commit history](screenshots/github-commit-history.png)
 
 ## Page structure
 
