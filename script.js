@@ -26,3 +26,27 @@ navbar.addEventListener("keydown", function (event) {
 });
 
 window.matchMedia("(max-width: 599px)").addEventListener("change", closeMenu);
+
+// Theme load aur save
+const themeButton = document.querySelector(".theme-toggle");
+themeButton.hidden = false;
+
+try {
+    if (localStorage.getItem("portfolio-theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        themeButton.setAttribute("aria-pressed", "true");
+    }
+} catch {
+    // Storage blocked ho to light mode rahega.
+}
+
+themeButton.addEventListener("click", function () {
+    const isDark = document.body.classList.toggle("dark-mode");
+    themeButton.setAttribute("aria-pressed", String(isDark));
+
+    try {
+        localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+    } catch {
+        // Theme abhi bhi change hoga.
+    }
+});
