@@ -100,9 +100,12 @@ form.addEventListener("submit", function (event) {
     validateField(messageInput);
 
     const firstInvalidField = form.querySelector('[aria-invalid="true"]');
+    formStatus.classList.toggle("form-status-error", Boolean(firstInvalidField));
+
     if (firstInvalidField) {
+        formStatus.textContent = "Form checked. Please fix the highlighted fields.";
         firstInvalidField.focus();
     } else {
-        formStatus.textContent = "Your details passed validation. This demo does not send messages.";
+        formStatus.textContent = "Thanks! Your message passed validation. This demo does not send messages.";
     }
 });

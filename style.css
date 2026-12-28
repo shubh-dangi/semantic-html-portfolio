@@ -738,6 +738,10 @@ form [aria-invalid="true"] {
   font-size: 16px;
 }
 
+#form-status.form-status-error {
+  color: var(--error);
+}
+
 button {
   display: inline-block;
   border-radius: 40px;

@@ -1,6 +1,6 @@
 # Semantic HTML Portfolio
 
-I'm Shubham Dangi. I built this single-page portfolio for my Full Stack Web Development Internship at CodeSprint Labs. It uses semantic HTML and CSS Flexbox and Grid. JavaScript interactions are planned for Day 4.
+I'm Shubham Dangi. I built this single-page portfolio for my Full Stack Web Development Internship at CodeSprint Labs. It uses semantic HTML, CSS Flexbox and Grid, and plain JavaScript for the mobile menu, saved theme and contact form.
 
 ## Local preview
 
@@ -8,9 +8,11 @@ Open [index.html](index.html) in a browser. No installation or local server is r
 
 ## Screenshots
 
-These are the original Day 3 submission screenshots. After reviewer feedback, the mobile navigation now uses two always-visible rows instead of a JavaScript toggle, and the portrait uses a smaller WebP file.
+The screenshots show the Day 4 portfolio. The portrait uses the compressed WebP from the Day 3 review.
 
 ### Desktop
+
+The 1440px view shows the navbar, profile and project links in light mode.
 
 ![Desktop navigation and profile at 1440 pixels](screenshots/desktop.png)
 
@@ -23,7 +25,9 @@ These are the original Day 3 submission screenshots. After reviewer feedback, th
 
 ### Mobile
 
-<img src="screenshots/mobile.png" width="45%" alt="Original mobile home screen with the menu closed"> <img src="screenshots/mobile-menu.png" width="45%" alt="Original mobile navigation with all six links visible">
+At 390px, the button opens and closes the navigation. The full page shows the single-column layout.
+
+<img src="screenshots/mobile.png" width="45%" alt="Mobile home screen with the menu closed"> <img src="screenshots/mobile-menu.png" width="45%" alt="Mobile navigation with all six links visible">
 
 <details>
 <summary>Full mobile page from navigation to footer</summary>
@@ -32,11 +36,27 @@ These are the original Day 3 submission screenshots. After reviewer feedback, th
 
 </details>
 
+### Dark mode
+
+The dark theme uses a charcoal background and bronze accents. The sun icon switches back to light mode.
+
+![Dark mode on desktop](screenshots/desktop-dark.png)
+
+<img src="screenshots/mobile-dark.png" width="390" alt="Dark mode on mobile with the sun icon at the top right">
+
+### Form validation
+
+The first screenshot shows the inline errors for empty fields. The second shows the confirmation after valid details are entered.
+
+![Contact form with an error under each empty field](screenshots/form-errors.png)
+
+![Contact form confirmation below the Send Message button](screenshots/form-success.png)
+
 ### Commit history
 
 [View the latest history on GitHub](https://github.com/shubh-dangi/semantic-html-portfolio/commits/main/).
 
-![GitHub commit history for main through 6e3e998](screenshots/commit-history.png)
+![Git log after the three Day 4 JavaScript commits](screenshots/commit-history.png)
 
 ## Page structure
 
@@ -69,8 +89,21 @@ These are the original Day 3 submission screenshots. After reviewer feedback, th
 20. Adjusted the layout for phones and tablets.
 21. Used Flexbox for navigation and Grid for Skills and Projects.
 22. Added a portrait with alt text and used Space Grotesk and Caveat from Google Fonts.
-23. Kept the navigation links visible and wrapped into two rows below 600 pixels using CSS Flexbox.
+23. Added a collapsible navigation menu below 600 pixels.
 24. Added live demos for [FlowSync AI](https://flowsyncai30.vercel.app/), [SpendX](https://spend-x-seven.vercel.app/), [Brightloop](https://brightloop-chi.vercel.app/) and [Assetrix](https://assetrix-nu.vercel.app/).
-25. Compressed my portrait from 1.2 MB to 184 KB using WebP, keeping the original 1254 × 1254 resolution and alt text.
 
-The contact form cannot send messages yet.
+## Day 4 JavaScript
+
+- The mobile menu opens and closes below 600 pixels.
+- The moon and sun button saves the theme in `localStorage`.
+- The contact form shows an error under each invalid field. It requires a name, a valid email and a message with at least 20 characters.
+- The form shows a summary under the button after every attempt. Valid details show a confirmation. This demo does not send messages.
+
+### Quick checks
+
+1. On mobile, tap the menu button to open and close the links.
+2. Switch the theme, then refresh the page to check that it stays saved.
+3. Submit the form empty, then try an invalid email and a short message.
+4. Enter a name, use `demo@example.com` and enter a message at least 20 characters long. Submit again to see the confirmation.
+
+[Watch the 1080p portfolio walkthrough](screenshots/day-4-form-validation.webm). It shows the desktop sections, theme switching, mobile menu and form validation.
