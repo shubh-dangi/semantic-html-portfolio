@@ -6,6 +6,12 @@ I'm Shubham Dangi. I built this single-page portfolio for my Full Stack Web Deve
 
 Open [index.html](index.html) in a browser. No installation or local server is required.
 
+## Day 4 demo
+
+[![Day 4 walkthrough showing dark mode, mobile navigation and contact form validation](screenshots/day-4-walkthrough.gif)](screenshots/day-4-form-validation.webm)
+
+[Watch the full 1080p recording](screenshots/day-4-form-validation.webm).
+
 ## Screenshots
 
 The screenshots show the Day 4 portfolio. The portrait uses the compressed WebP from the Day 3 review.
@@ -105,5 +111,3 @@ The first screenshot shows the inline errors for empty fields. The second shows 
 2. Switch the theme, then refresh the page to check that it stays saved.
 3. Submit the form empty, then try an invalid email and a short message.
 4. Enter a name, use `demo@example.com` and enter a message at least 20 characters long. Submit again to see the confirmation.
-
-[Watch the 1080p portfolio walkthrough](screenshots/day-4-form-validation.webm). It shows the desktop sections, theme switching, mobile menu and form validation.
