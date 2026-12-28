@@ -62,7 +62,7 @@ The first screenshot shows the inline errors for empty fields. The second shows 
 
 [View the latest history on GitHub](https://github.com/shubh-dangi/semantic-html-portfolio/commits/main/).
 
-![Git log after the three Day 4 JavaScript commits](screenshots/commit-history.png)
+![GitHub commit history showing the Day 4 JavaScript and demo updates](screenshots/commit-history.png)
 
 ## Page structure
 
